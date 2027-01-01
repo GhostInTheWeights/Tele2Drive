@@ -8,8 +8,8 @@ is not affiliated with Telegram.
 
 ## Setup
 
-1. Install Python 3.8 or newer, and the Microsoft Visual C++ Redistributable (x64).
-2. Clone or download this project.
+1. You need 64-bit Python 3.8 or newer, and the Microsoft Visual C++ Redistributable (x64).
+2. Clone or download this project. When you run it, it offers to install Python and the Visual C++ package with `winget`, or gives links.
 3. Double-click `Telegram Drive.bat`. On first run a page opens in your browser: enter your
    own `api_id` and `api_hash` (from <https://my.telegram.org>), then your phone
    number, login code and, if you have one, your two-step password.

@@ -8,6 +8,7 @@ import threading
 import time
 from pathlib import Path
 
+import requirements
 from tgdrive import Drive, FolderBackend
 from webdav import Server
 from weblogin import LoginPage
@@ -19,8 +20,6 @@ DLL = HERE / "tdlib" / "tdjson.dll"
 def telegram(data):
     from tdlib_backend import TdJson, TdlibBackend
 
-    if not DLL.is_file():
-        raise SystemExit(f"TDLib is missing: {DLL}\nSee README.md.")
     transport = TdJson(DLL)
     page = LoginPage()
     saved = data / "credentials.json"
@@ -72,6 +71,12 @@ def main():
     with socket.socket() as probe:
         if probe.connect_ex(("127.0.0.1", args.port)) == 0:
             raise SystemExit(f"Port {args.port} is busy. Is the drive already running?")
+
+    problems = requirements.missing(DLL.parent)
+    if requirements.offer_vc_install(problems):
+        problems = requirements.missing(DLL.parent)
+    if problems:
+        raise SystemExit("Please install or fix these, then run again:\n\n- " + "\n- ".join(problems))
 
     data = Path(args.test) if args.test else HERE / "data" / "telegram"
     data.mkdir(parents=True, exist_ok=True)
