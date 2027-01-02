@@ -11,10 +11,10 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
 
 PAGE = """<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-<title>tgdrive login</title>{refresh}
+<title>Tele2Drive login</title>{refresh}
 <style>body{{font:16px system-ui;max-width:24rem;margin:3rem auto;padding:0 1rem}}
 input,button{{font:inherit;width:100%;box-sizing:border-box;padding:.6rem;margin:.3rem 0 1rem}}
-.error{{color:#b00020}}</style><h1>tgdrive</h1>{body}"""
+.error{{color:#b00020}}</style><h1>Tele2Drive</h1>{body}"""
 
 
 class LoginPage:

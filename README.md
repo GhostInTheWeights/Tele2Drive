@@ -1,4 +1,4 @@
-# tgdrive
+# Tele2Drive
 
 Use your Telegram Saved Messages as a network drive on Windows.
 
